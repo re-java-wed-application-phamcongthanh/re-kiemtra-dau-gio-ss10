@@ -1,0 +1,44 @@
+plugins {
+  id 'java'
+  id 'war'
+}
+
+group 'com.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+  mavenCentral()
+}
+
+ext {
+  junitVersion = '5.11.0'
+}
+
+sourceCompatibility = '23'
+targetCompatibility = '23'
+
+tasks.withType(JavaCompile) {
+  options.encoding = 'UTF-8'
+}
+
+dependencies {
+  compileOnly('jakarta.servlet:jakarta.servlet-api:6.1.0')
+    // 1. Spring Web MVC
+    implementation 'org.springframework:spring-webmvc:6.1.6'
+
+    // 2. Thymeleaf tích hợp Spring
+    implementation 'org.thymeleaf:thymeleaf-spring6:3.1.2.RELEASE'
+
+    // 3. Validation API và Hibernate Validator
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+
+    // 4. Servlet API (Cần cho môi trường chạy - tương đương thẻ <scope>provided</scope> bên Maven)
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+  testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+  testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+}
+
+test {
+useJUnitPlatform()}
